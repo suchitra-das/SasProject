@@ -4,7 +4,7 @@ const BillingsPage = lazy(() => import('../page'))
 
 const billingsRoutes = [
   {
-    path: '/billing-and-payments',
+    path: '/billing',
     element: <BillingsPage />,
   },
 ]
