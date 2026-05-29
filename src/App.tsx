@@ -4,7 +4,12 @@ import { Suspense } from 'react'
 import './App.css'
 import { appRoutes } from './routes'
 
-const activeRoute = appRoutes.find((route) => route.path === '/dashboard') ?? appRoutes[0]
+const getActivePath = () => {
+  const path = window.location.pathname.replace(/\/+$/, '')
+  return path || '/dashboard'
+}
+
+const activeRoute = appRoutes.find((route) => route.path === getActivePath()) ?? appRoutes[0]
 
 function App() {
   return (

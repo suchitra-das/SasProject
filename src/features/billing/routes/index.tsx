@@ -1,10 +1,10 @@
 import { lazy } from 'react'
 
-const BillingsPage = lazy(() => import('../pages/BillingPage'))
+const BillingsPage = lazy(() => import('../page'))
 
 const billingsRoutes = [
   {
-    path: 'billing-and-payments',
+    path: '/billing-and-payments',
     element: <BillingsPage />,
   },
 ]
