@@ -1,13 +1,16 @@
 
 
+import { Suspense } from 'react'
 import './App.css'
+import { appRoutes } from './routes'
+
+const activeRoute = appRoutes.find((route) => route.path === '/dashboard') ?? appRoutes[0]
 
 function App() {
-
   return (
-    <>
-      <div>Project</div>
-    </>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+      {activeRoute.element}
+    </Suspense>
   )
 }
 
